@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Best Energie</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icone">B</span>
+                <span class="logo-texte">Best <span>Energie</span></span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-lien">Accueil</a>
+                <a href="a-propos.html" class="nav-lien">À propos</a>
+                <a href="services.html" class="nav-lien">Services</a>
+                <a href="contact.html" class="nav-lien actif">Contact</a>
+            </nav>
+            <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="page-section">
+        <div class="container">
+            <div class="page-header">
+                <span class="page-surtitre">Parlons-en</span>
+                <h1 class="page-titre">Contactez-nous</h1>
+                <p class="page-description">Une question ? Un projet ? N'hésitez pas à nous écrire.</p>
+            </div>
+            <div class="contact-grille">
+                <div class="contact-info">
+                    <div class="contact-item"><div class="contact-item-icone">📍</div><div class="contact-item-texte"><h4>Adresse</h4><p>38, Rue Arcachon 32<br>Port au prince</p></div></div>
+                    <div class="contact-item"><div class="contact-item-icone">📧</div><div class="contact-item-texte"><h4>Email</h4><p>contact@bestenergie.ht</p></div></div>
+                    <div class="contact-item"><div class="contact-item-icone">📞</div><div class="contact-item-texte"><h4>Téléphone</h4><p>34 07 97 69</p></div></div>
+                    <div class="contact-item"><div class="contact-item-icone">🕐</div><div class="contact-item-texte"><h4>Horaires</h4><p>Lun-Ven 9h-18h<br>Sam 10h-16h</p></div></div>
+                </div>
+
+                <!-- Formulaire avec novalidate pour désactiver la validation native -->
+                <form class="formulaire" id="contactForm" novalidate>
+                    <div class="form-groupe">
+                        <label for="nom" class="form-label">Nom complet *</label>
+                        <input type="text" id="nom" name="nom" class="form-input" placeholder="Votre nom">
+                    </div>
+                    <div class="form-groupe">
+                        <label for="email" class="form-label">Email *</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="votre@email.fr">
+                    </div>
+                    <div class="form-groupe">
+                        <label for="sujet" class="form-label">Sujet</label>
+                        <input type="text" id="sujet" name="sujet" class="form-input" placeholder="Objet">
+                    </div>
+                    <div class="form-groupe">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Votre message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-principal">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 Best Energie</p></div>
+        </div>
+    </footer>
+
+    <script>
+   
+        const MSG_CHAMP_VIDE = "❌ Erreur : Veuillez remplir votre nom, votre email et votre message.";
+        const MSG_EMAIL_INVALIDE = "❌ Erreur : L'adresse email n'est pas valide (exemple : nom@domaine.com).";
+        const MSG_SUCCES = "✅ Message envoyé ! Merci {nom}, nous vous répondrons à {email}.";
+     
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Empêche l'envoi réel
+
+                // Récupération des valeurs
+                const nom = document.getElementById('nom').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const sujet = document.getElementById('sujet').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // Validation
+                if (nom === "" || email === "" || message === "") {
+                    alert(MSG_CHAMP_VIDE);
+                    return;
+                }
+
+                // Validation email simple
+                const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert(MSG_EMAIL_INVALIDE);
+                    return;
+                }
+
+                // Succès : on affiche le message personnalisé
+                let succesMessage = MSG_SUCCES.replace('{nom}', nom).replace('{email}', email);
+                alert(succesMessage);
+
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
